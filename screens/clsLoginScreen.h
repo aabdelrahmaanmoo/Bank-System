@@ -6,16 +6,26 @@
 class clsLoginScreen : protected clsScreen
 {
 private:
-    static void _Login()
+    static bool _Login()
     {
         bool LoginFaild = false;
         string Username, Password;
+        short FaildLoginCount = 0;
 
         do
         {
             if (LoginFaild)
             {
-                cout << "\nInvlaid Username/Password!\n\n";
+                FaildLoginCount++;
+
+                cout << "\nInvalid Username/Password!";
+                cout << "\nYou have " << (3 - FaildLoginCount) << " trial (s) to login.\n\n";
+            }
+
+            if (FaildLoginCount == 3)
+            {
+                cout << "\nYou are Locked after 3 faild trails \n\n";
+                return false;
             }
 
             cout << "Enter Username? ";
@@ -30,14 +40,17 @@ private:
 
         } while (LoginFaild);
 
+        CurrentUser.RegisterLogIn();
         clsMainScreen::ShowMainMenue();
+        return true;
     }
 
 public:
-    static void ShowLoginScreen()
+    static bool ShowLoginScreen()
     {
         system("cls");
         _DrawScreenHeader("Login Screen");
-        _Login();
+
+        return _Login();
     }
 };

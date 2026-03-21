@@ -5,11 +5,20 @@
 #include <fstream>
 #include "clsPerson.h"
 #include "../lib/clsString.h"
-
+#include "../lib/clsDate.h"
 using namespace std;
 
 class clsUser : public clsPerson
 {
+public:
+    struct stLoginRegisterRecord
+    {
+        string Date;
+        string Time;
+        string UserName;
+        int Permissions;
+    };
+
 private:
     //==================== 1. Enums & Properties ====================
     enum enMode
@@ -34,7 +43,6 @@ private:
     static string _ConverUserObjectToLine(clsUser User, string Seperator = "#//#")
     {
         string UserRecord = "";
-        // تم التعديل هنا ليتوافق مع دوال clsPerson الخاصة بنا
         UserRecord += User.getFirstName() + Seperator;
         UserRecord += User.getLastName() + Seperator;
         UserRecord += User.getEmail() + Seperator;
@@ -48,6 +56,29 @@ private:
     static clsUser _GetEmptyUserObject()
     {
         return clsUser(enMode::EmptyMode, "", "", "", "", "", "", 0);
+    }
+    string _PrepareLogInRecord(string Seperator = "#//#")
+    {
+        string LoginRecord = "";
+        LoginRecord += clsDate::DateToString(clsDate()) + Seperator;
+        LoginRecord += clsDate::GetSystemTime() + Seperator;
+        LoginRecord += getUserName() + Seperator;
+        LoginRecord += to_string(getPermissions());
+
+        return LoginRecord;
+    }
+    static stLoginRegisterRecord _ConvertLoginRegisterLineToRecord(string Line, string Seperator = "#//#")
+    {
+        stLoginRegisterRecord LoginRegisterRecord;
+
+        vector<string> LoginRegisterDataLine = clsString::Split(Line, Seperator);
+
+        LoginRegisterRecord.Date = LoginRegisterDataLine[0];
+        LoginRegisterRecord.Time = LoginRegisterDataLine[1];
+        LoginRegisterRecord.UserName = LoginRegisterDataLine[2];
+        LoginRegisterRecord.Permissions = stoi(LoginRegisterDataLine[3]);
+
+        return LoginRegisterRecord;
     }
     //==================== 3. Private File Operations ====================
     static vector<clsUser> _LoadUsersDataFromFile()
@@ -300,7 +331,8 @@ public:
         pUpdateClients = 8,
         pFindClient = 16,
         pTranactions = 32,
-        pManageUsers = 64
+        pManageUsers = 64,
+        pRegisterLogIn = 128
     };
     bool CheckAccessPermission(enPermissions Permission)
     {
@@ -314,5 +346,40 @@ public:
         }
         else
             return false;
+    }
+    //==================== 14. Register LogIn ====================
+    void RegisterLogIn()
+    {
+
+        string stDataLine = _PrepareLogInRecord();
+
+        fstream MyFile;
+        MyFile.open("RegisterLogin.txt", ios::out | ios::app);
+
+        if (MyFile.is_open())
+        {
+            MyFile << stDataLine << endl;
+            MyFile.close();
+        }
+    }
+    static vector<stLoginRegisterRecord> GetLoginRegisterList()
+    {
+        vector<stLoginRegisterRecord> vLoginRegisterRecord;
+
+        fstream File;
+        File.open("RegisterLogin.txt", ios::in);
+
+        if (File.is_open())
+        {
+            string Line;
+            stLoginRegisterRecord LoginRegisterRecord;
+            while (getline(File, Line))
+            {
+                LoginRegisterRecord = _ConvertLoginRegisterLineToRecord(Line);
+                vLoginRegisterRecord.push_back(LoginRegisterRecord);
+            }
+            File.close();
+        }
+        return vLoginRegisterRecord;
     }
 };

@@ -57,6 +57,11 @@ public:
         if (Answer == 'y' || Answer == 'Y')
             Permissions += 64;
 
+        cout << "\nRegister LogIn List? [Y/N] ";
+        cin >> Answer;
+        if (Answer == 'y' || Answer == 'Y')
+            Permissions += 128;
+
         return Permissions;
     }
 

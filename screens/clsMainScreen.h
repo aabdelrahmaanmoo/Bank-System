@@ -10,6 +10,7 @@
 #include "clsFindClientScreen.h"
 #include "clsTransactionsScreen.h"
 #include "clsManageUsers.h"
+#include "clsLoginRegisterScreen.h"
 #include "../Global.h"
 
 using namespace std;
@@ -26,13 +27,14 @@ private:
         eFindClient = 5,
         eShowTransactionsMenue = 6,
         eManageUsers = 7,
-        eExit = 8
+        eRegisterLogIn = 8,
+        eExit = 9
     };
 
     static short _ReadMainMenueOption()
     {
-        cout << "\nChoose what do you want to do? [1-8]? ";
-        short Choice = clsInputValidate::ReadShortNumberBetween(1, 8, "Enter Number between [1-8]? ");
+        cout << "\nChoose what do you want to do? [1-9]? ";
+        short Choice = clsInputValidate::ReadShortNumberBetween(1, 9, "Enter Number between [1-9]? ");
         return Choice;
     }
 
@@ -112,6 +114,15 @@ private:
         }
         clsManageUsersScreen::ShowManageUsersMenue();
     }
+    static void _ShowLoginRegisterscreen()
+    {
+        if (!CurrentUser.CheckAccessPermission(clsUser::enPermissions::pRegisterLogIn))
+        {
+            cout << "Access Denied! Contact your Admin.";
+            return;
+        }
+        clsLoginRegisterScreen::ShowLoginRegisterScreen();
+    }
 
     static void _Logout()
     {
@@ -165,6 +176,12 @@ private:
             _GoBackToMainMenue();
             break;
 
+        case enMainMenueOptions::eRegisterLogIn:
+            system("cls");
+            _ShowLoginRegisterscreen();
+            _GoBackToMainMenue();
+            break;
+
         case enMainMenueOptions::eExit:
             system("cls");
             _Logout();
@@ -189,7 +206,8 @@ public:
         cout << "\t[5] Find Client.\n";
         cout << "\t[6] Transactions.\n";
         cout << "\t[7] Manage Users.\n";
-        cout << "\t[8] Logout.\n";
+        cout << "\t[8] Login Register.\n";
+        cout << "\t[9] Logout.\n";
         cout << "===========================================\n";
 
         _PerfromMainMenueOption((enMainMenueOptions)_ReadMainMenueOption());

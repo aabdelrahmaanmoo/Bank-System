@@ -102,6 +102,18 @@ public:
 		return clsDate(Day, Month, Year);
 	}
 
+	static string GetSystemTime()
+	{
+		time_t t = time(0);
+		tm *now = localtime(&t);
+
+		short Hour = now->tm_hour;
+		short Minute = now->tm_min;
+		short Second = now->tm_sec;
+
+		return to_string(Hour) + ":" + to_string(Minute) + ":" + to_string(Second);
+	}
+
 	static bool IsValidDate(clsDate Date)
 	{
 

@@ -28,7 +28,7 @@ public:
 
         _DrawScreenHeader(Title);
 
-        cout << "\n\t\t\t\t\t(" << vUsers.size() << ") Client(s).";
+        cout << "\n\t\t\t\t\t(" << vUsers.size() << ") User(s).";
 
         cout << "\n_________________________________________________________________________________________________________\n"
              << endl;
