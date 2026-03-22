@@ -311,4 +311,18 @@ public:
         cout << "\nBalance     : " << _AccountBalance;
         cout << "\n___________________\n";
     }
+    //==================== 13. Transfer ====================
+    bool Transfer(double Amount, clsBankClient &DestinationClient)
+    {
+        if (Amount > getAccountBalance())
+        {
+            return false;
+        }
+
+        this->Withdraw(Amount);
+
+        DestinationClient.Deposit(Amount);
+
+        return true;
+    }
 };

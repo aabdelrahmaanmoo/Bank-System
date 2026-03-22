@@ -16,18 +16,18 @@ class clsManageUsersScreen : protected clsScreen
 private:
     enum enManageUsersMenueOptions
     {
+        eMainMenue = 0,
         eListUsers = 1,
         eAddNewUser = 2,
         eDeleteUser = 3,
         eUpdateUser = 4,
-        eFindUser = 5,
-        eMainMenue = 6
+        eFindUser = 5
     };
 
     static short ReadManageUsersMenueOption()
     {
-        cout << "\tChoose what do you want to do? [1-6] ";
-        short Choice = clsInputValidate::ReadShortNumberBetween(1, 6, "Enter Number between [1-6]? ");
+        cout << "\tChoose what do you want to do? [1-5] [0] To Main Menue? ";
+        short Choice = clsInputValidate::ReadShortNumberBetween(0, 5, "Enter Number between [0-5]? ");
         return Choice;
     }
 
@@ -131,7 +131,7 @@ public:
         cout << "\t[3] Delete User.\n";
         cout << "\t[4] Update User.\n";
         cout << "\t[5] Find User.\n";
-        cout << "\t[6] Main Menue.\n";
+        cout << "\t[0] Main Menue.\n";
         cout << "===========================================\n";
 
         _PerformManageUsersMenueOption((enManageUsersMenueOptions)ReadManageUsersMenueOption());
